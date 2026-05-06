@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subhankar Rout — Designer · Filmmaker · Author</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --bg2: #0d0d1a;
+    --surface: #12121f;
+    --border: rgba(255,255,255,0.06);
+    --accent: #6c63ff;
+    --accent2: #ff6b6b;
+    --accent3: #ffd166;
+    --text: #f0eff8;
+    --muted: #8884aa;
+    --glow: rgba(108,99,255,0.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    overflow-x:hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;z-index:9999;opacity:0.5;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;
+    z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 60px;
+    background:rgba(8,8,16,0.7);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    transition:all 0.3s;
+  }
+  .nav-logo{
+    font-family:'Syne',sans-serif;
+    font-weight:800;font-size:1.2rem;letter-spacing:-.02em;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .nav-links{display:flex;gap:36px;list-style:none;}
+  .nav-links a{
+    font-family:'Syne',sans-serif;font-size:.85rem;font-weight:500;
+    color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    background:var(--accent);color:#fff;
+    border:none;padding:10px 22px;border-radius:50px;
+    font-family:'Syne',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    cursor:pointer;text-decoration:none;
+    transition:all .2s;
+    box-shadow:0 0 20px var(--glow);
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 30px var(--glow);}
+
+  /* HERO */
+  #hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:120px 40px 80px;
+    position:relative;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,99,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(255,107,107,0.08) 0%, transparent 50%);
+  }
+  .hero-eyebrow{
+    font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;
+    letter-spacing:.25em;text-transform:uppercase;color:var(--accent);
+    margin-bottom:24px;
+    animation:fadeUp .8s ease both;
+  }
+  .hero-title{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(3rem,8vw,7rem);
+    line-height:.95;letter-spacing:-.02em;
+    margin-bottom:32px;
+    animation:fadeUp .8s .1s ease both;
+  }
+  .hero-title em{
+    font-style:italic;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero-roles{
+    display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+    margin-bottom:40px;
+    animation:fadeUp .8s .2s ease both;
+  }
+  .role-pill{
+    background:var(--surface);border:1px solid var(--border);
+    padding:8px 20px;border-radius:50px;
+    font-size:.85rem;font-family:'Syne',sans-serif;color:var(--muted);
+  }
+  .role-pill span{color:var(--text);font-weight:500;}
+  .hero-desc{
+    max-width:560px;line-height:1.7;color:var(--muted);
+    margin-bottom:48px;
+    animation:fadeUp .8s .3s ease both;
+  }
+  .hero-buttons{
+    display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+    animation:fadeUp .8s .4s ease both;
+  }
+  .btn-primary{
+    background:var(--accent);color:#fff;
+    padding:14px 32px;border-radius:50px;border:none;
+    font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;
+    cursor:pointer;text-decoration:none;
+    box-shadow:0 0 30px var(--glow);
+    transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px var(--glow);}
+  .btn-outline{
+    background:transparent;color:var(--text);
+    padding:14px 32px;border-radius:50px;
+    border:1px solid var(--border);
+    font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;
+    cursor:pointer;text-decoration:none;
+    transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+  .scroll-indicator{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--muted);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+    font-family:'Syne',sans-serif;
+    animation:fadeIn 1s 1s ease both;
+  }
+  .scroll-line{
+    width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);
+    animation:pulse 2s infinite;
+  }
+
+  /* SECTIONS */
+  section{padding:100px 60px;}
+  .section-label{
+    font-family:'Syne',sans-serif;font-size:.7rem;font-weight:600;
+    letter-spacing:.25em;text-transform:uppercase;color:var(--accent);
+    margin-bottom:16px;
+  }
+  .section-title{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(2rem,4vw,3.5rem);
+    line-height:1.05;letter-spacing:-.02em;
+    margin-bottom:48px;
+  }
+  .section-title em{
+    font-style:italic;color:var(--accent);
+  }
+
+  /* ABOUT */
+  #about{background:var(--bg2);}
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+    max-width:1100px;margin:0 auto;
+  }
+  .about-text p{color:var(--muted);line-height:1.8;margin-bottom:20px;font-size:1.05rem;}
+  .about-text p strong{color:var(--text);}
+  .stat-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;
+  }
+  .stat-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:16px;padding:24px;
+  }
+  .stat-num{
+    font-family:'DM Serif Display',serif;
+    font-size:2.5rem;color:var(--accent);
+  }
+  .stat-label{font-size:.8rem;color:var(--muted);font-family:'Syne',sans-serif;letter-spacing:.05em;}
+  .about-identity{display:flex;flex-direction:column;gap:20px;}
+  .identity-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:20px;padding:28px;
+    transition:all .3s;cursor:default;
+  }
+  .identity-card:hover{border-color:var(--accent);transform:translateX(4px);}
+  .identity-icon{font-size:2rem;margin-bottom:12px;}
+  .identity-card h4{
+    font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;
+    margin-bottom:8px;
+  }
+  .identity-card p{color:var(--muted);font-size:.9rem;line-height:1.6;}
+
+  /* EXPERIENCE */
+  #experience{}
+  .exp-container{max-width:900px;margin:0 auto;}
+  .exp-item{
+    display:grid;grid-template-columns:200px 1fr;gap:40px;
+    padding:36px 0;
+    border-bottom:1px solid var(--border);
+    position:relative;
+  }
+  .exp-item::before{
+    content:'';position:absolute;left:196px;top:0;bottom:0;
+    width:1px;background:var(--border);
+  }
+  .exp-item::after{
+    content:'';position:absolute;left:189px;top:46px;
+    width:15px;height:15px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 15px var(--glow);
+  }
+  .exp-date{
+    font-family:'Syne',sans-serif;font-size:.8rem;
+    color:var(--muted);padding-right:20px;padding-top:4px;text-align:right;
+  }
+  .exp-content{padding-left:40px;}
+  .exp-role{
+    font-family:'DM Serif Display',serif;font-size:1.4rem;
+    margin-bottom:4px;
+  }
+  .exp-company{
+    font-family:'Syne',sans-serif;font-size:.85rem;color:var(--accent);
+    margin-bottom:16px;font-weight:500;
+  }
+  .exp-content p{color:var(--muted);line-height:1.7;font-size:.95rem;}
+  .exp-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .tag{
+    background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.2);
+    color:var(--accent);padding:4px 12px;border-radius:50px;
+    font-size:.72rem;font-family:'Syne',sans-serif;font-weight:500;letter-spacing:.05em;
+  }
+
+  /* SKILLS */
+  #skills{background:var(--bg2);}
+  .skills-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    max-width:1000px;margin:0 auto;
+  }
+  .skill-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:20px;padding:28px;
+    transition:all .3s;
+  }
+  .skill-card:hover{border-color:rgba(108,99,255,0.3);transform:translateY(-4px);}
+  .skill-card h4{
+    font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--accent);
+    margin-bottom:16px;
+  }
+  .skill-pills{display:flex;flex-wrap:wrap;gap:8px;}
+  .skill-pill{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);
+    padding:5px 12px;border-radius:50px;font-size:.78rem;color:var(--muted);
+  }
+
+  /* PORTFOLIO */
+  #portfolio{}
+  .portfolio-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+    max-width:1100px;margin:0 auto;
+  }
+  .portfolio-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:24px;padding:40px;
+    transition:all .4s;position:relative;overflow:hidden;
+  }
+  .portfolio-card::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    opacity:0;transition:opacity .3s;
+  }
+  .portfolio-card:hover::before{opacity:.04;}
+  .portfolio-card:hover{border-color:rgba(108,99,255,0.3);transform:translateY(-4px);}
+  .portfolio-tag{
+    display:inline-block;
+    background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.2);
+    color:var(--accent);padding:5px 14px;border-radius:50px;
+    font-size:.7rem;font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .portfolio-card h3{
+    font-family:'DM Serif Display',serif;font-size:1.6rem;
+    margin-bottom:12px;
+  }
+  .portfolio-card p{color:var(--muted);line-height:1.7;font-size:.9rem;margin-bottom:24px;}
+  .portfolio-link{
+    color:var(--accent);font-family:'Syne',sans-serif;font-size:.8rem;
+    font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+    transition:gap .2s;
+  }
+  .portfolio-link:hover{gap:10px;}
+
+  /* CREATIVE */
+  #creative{background:var(--bg2);}
+  .creative-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    max-width:1100px;margin:0 auto;
+  }
+  .creative-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:24px;overflow:hidden;
+    transition:all .3s;
+  }
+  .creative-card:hover{transform:translateY(-4px);border-color:rgba(255,107,107,0.3);}
+  .creative-thumb{
+    height:180px;display:flex;align-items:center;justify-content:center;
+    font-size:4rem;
+  }
+  .creative-thumb.film{background:linear-gradient(135deg,#1a0a2e,#2d1058);}
+  .creative-thumb.book{background:linear-gradient(135deg,#0a1a2e,#105880);}
+  .creative-thumb.youtube{background:linear-gradient(135deg,#2e0a0a,#801010);}
+  .creative-body{padding:28px;}
+  .creative-label{
+    font-family:'Syne',sans-serif;font-size:.7rem;font-weight:600;
+    letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);
+    margin-bottom:8px;
+  }
+  .creative-body h3{
+    font-family:'DM Serif Display',serif;font-size:1.3rem;
+    margin-bottom:10px;
+  }
+  .creative-body p{color:var(--muted);font-size:.85rem;line-height:1.6;}
+
+  /* CERTIFICATIONS */
+  #certs{}
+  .certs-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
+  .cert-item{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:16px;padding:24px 28px;
+    display:flex;align-items:center;gap:24px;
+    transition:all .2s;
+  }
+  .cert-item:hover{border-color:var(--accent3);transform:translateX(4px);}
+  .cert-icon{
+    width:48px;height:48px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;flex-shrink:0;
+    background:rgba(255,209,102,0.1);
+  }
+  .cert-info h4{font-family:'Syne',sans-serif;font-weight:600;font-size:.95rem;margin-bottom:4px;}
+  .cert-info span{font-size:.8rem;color:var(--muted);}
+
+  /* CONTACT */
+  #contact{background:var(--bg2);}
+  .contact-inner{max-width:700px;margin:0 auto;text-align:center;}
+  .contact-inner .section-title{margin-bottom:20px;}
+  .contact-desc{color:var(--muted);line-height:1.7;margin-bottom:48px;font-size:1.05rem;}
+  .contact-links{
+    display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:48px;
+  }
+  .contact-link{
+    background:var(--surface);border:1px solid var(--border);
+    padding:12px 24px;border-radius:50px;
+    font-family:'Syne',sans-serif;font-size:.8rem;font-weight:500;
+    color:var(--muted);text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all .2s;
+  }
+  .contact-link:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* FOOTER */
+  footer{
+    text-align:center;padding:40px;
+    border-top:1px solid var(--border);
+    font-family:'Syne',sans-serif;font-size:.8rem;color:var(--muted);
+  }
+
+  /* ---- AI CHATBOT ---- */
+  #chat-toggle{
+    position:fixed;bottom:32px;right:32px;z-index:2000;
+    width:60px;height:60px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.5rem;
+    box-shadow:0 8px 32px rgba(108,99,255,0.4);
+    transition:all .3s;
+  }
+  #chat-toggle:hover{transform:scale(1.1);}
+  #chat-toggle .close-icon{display:none;}
+  #chat-toggle.open .chat-icon{display:none;}
+  #chat-toggle.open .close-icon{display:block;}
+  
+  #chatbot{
+    position:fixed;bottom:108px;right:32px;z-index:2000;
+    width:380px;max-height:560px;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:24px;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 32px 80px rgba(0,0,0,0.6);
+    transform:translateY(20px) scale(0.95);
+    opacity:0;pointer-events:none;
+    transition:all .3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  #chatbot.visible{transform:translateY(0) scale(1);opacity:1;pointer-events:all;}
+  .chat-header{
+    padding:20px 24px;
+    background:linear-gradient(135deg,rgba(108,99,255,0.15),rgba(255,107,107,0.08));
+    border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:14px;
+  }
+  .chat-avatar{
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;
+  }
+  .chat-header-info h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;}
+  .chat-header-info span{font-size:.75rem;color:var(--accent);font-family:'Syne',sans-serif;}
+  .chat-messages{
+    flex:1;overflow-y:auto;padding:20px;
+    display:flex;flex-direction:column;gap:12px;
+    scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  }
+  .msg{
+    max-width:85%;
+    padding:12px 16px;border-radius:16px;
+    font-size:.88rem;line-height:1.6;
+  }
+  .msg.bot{
+    background:rgba(255,255,255,0.05);border:1px solid var(--border);
+    border-bottom-left-radius:4px;align-self:flex-start;
+  }
+  .msg.user{
+    background:var(--accent);color:#fff;
+    border-bottom-right-radius:4px;align-self:flex-end;
+  }
+  .msg.typing{
+    background:rgba(255,255,255,0.05);border:1px solid var(--border);
+    align-self:flex-start;
+  }
+  .typing-dots{display:flex;gap:4px;padding:4px 0;}
+  .typing-dots span{
+    width:6px;height:6px;background:var(--muted);border-radius:50%;
+    animation:dot-bounce 1.2s infinite;
+  }
+  .typing-dots span:nth-child(2){animation-delay:.2s;}
+  .typing-dots span:nth-child(3){animation-delay:.4s;}
+  .chat-input-area{
+    padding:16px;
+    border-top:1px solid var(--border);
+    display:flex;gap:10px;align-items:center;
+  }
+  #chat-input{
+    flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);
+    border-radius:50px;padding:10px 18px;
+    color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;
+    outline:none;transition:border-color .2s;
+  }
+  #chat-input:focus{border-color:var(--accent);}
+  #chat-input::placeholder{color:var(--muted);}
+  #chat-send{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--accent);border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:1rem;
+    transition:all .2s;flex-shrink:0;
+  }
+  #chat-send:hover{background:var(--accent2);}
+
+  /* QUICK REPLIES */
+  .quick-replies{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;
+  }
+  .quick-reply{
+    background:transparent;border:1px solid rgba(108,99,255,0.3);
+    color:var(--accent);padding:5px 12px;border-radius:50px;
+    font-size:.75rem;cursor:pointer;font-family:'Syne',sans-serif;
+    transition:all .2s;
+  }
+  .quick-reply:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(24px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes fadeIn{
+    from{opacity:0;}to{opacity:1;}
+  }
+  @keyframes pulse{
+    0%,100%{opacity:.4;}50%{opacity:1;}
+  }
+  @keyframes dot-bounce{
+    0%,80%,100%{transform:translateY(0);}
+    40%{transform:translateY(-6px);}
+  }
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(30px);transition:all .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav{padding:16px 24px;}
+    .nav-links{display:none;}
+    section{padding:70px 24px;}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .portfolio-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .creative-grid{grid-template-columns:1fr;}
+    .exp-item{grid-template-columns:1fr;gap:8px;}
+    .exp-item::before,.exp-item::after{display:none;}
+    .exp-date{text-align:left;padding:0;}
+    .exp-content{padding-left:0;}
+    #chatbot{width:calc(100vw - 48px);right:24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SR.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#creative">Creative</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:subhankarrout.kiit@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">✦ Open to Opportunities</div>
+  <h1 class="hero-title">
+    Subhankar<br><em>Rout</em>
+  </h1>
+  <div class="hero-roles">
+    <div class="role-pill">🎨 <span>Product Designer II</span></div>
+    <div class="role-pill">🎬 <span>Filmmaker</span></div>
+    <div class="role-pill">📖 <span>Author</span></div>
+    <div class="role-pill">▶️ <span>YouTuber</span></div>
+  </div>
+  <p class="hero-desc">
+    Crafting intuitive enterprise experiences at SAP via Capgemini — and telling stories through cinema, books, and film between design sprints.
+  </p>
+  <div class="hero-buttons">
+    <a href="#portfolio" class="btn-primary">View Portfolio →</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-label">Who I Am</div>
+      <h2 class="section-title">Designer by day,<br><em>Creator</em> by night</h2>
+      <p>User-centered Product Designer with <strong>4+ years</strong> of experience across B2B/B2C SaaS, CRM, RPA, and enterprise solutions. Currently contributing to the <strong>SAP Fiori Design System</strong> at Capgemini.</p>
+      <p>But design is only half my story. I write novels that explore the uncharted territories of human connection, make films that capture authentic Odia culture, and run YouTube channels that educate and inspire thousands.</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">40%</div>
+          <div class="stat-label">Course Enrollment Boost</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">30%</div>
+          <div class="stat-label">User Satisfaction Lift</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Published Books</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-identity reveal">
+      <div class="identity-card">
+        <div class="identity-icon">🎨</div>
+        <h4>Product Designer</h4>
+        <p>Building scalable UI components for SAP Fiori, improving enterprise usability through HCI principles and accessibility-first thinking.</p>
+      </div>
+      <div class="identity-card">
+        <div class="identity-icon">🎬</div>
+        <h4>Filmmaker & YouTuber</h4>
+        <p>Running S4 Cinesphere and OdiCoder — creating films and educational content that bridges technology with Odia culture.</p>
+      </div>
+      <div class="identity-card">
+        <div class="identity-icon">📖</div>
+        <h4>Author</h4>
+        <p>Published author of "The Uncharted Romance" and "One Year, Many Lessons" — storytelling beyond the screen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-label reveal">Career</div>
+    <h2 class="section-title reveal">Where I've <em>Worked</em></h2>
+  </div>
+  <div class="exp-container">
+    <div class="exp-item reveal">
+      <div class="exp-date">Jul 2025 – Present</div>
+      <div class="exp-content">
+        <div class="exp-role">Product Designer II</div>
+        <div class="exp-company">Capgemini → Deployed to SAP</div>
+        <p>Collaborating directly with SAP's internal design teams to develop and enhance the SAP Fiori Design System. Designing scalable, reusable UI components ensuring consistency, usability, and accessibility across enterprise applications.</p>
+        <div class="exp-tags">
+          <span class="tag">SAP Fiori</span>
+          <span class="tag">Design Systems</span>
+          <span class="tag">Accessibility</span>
+          <span class="tag">Enterprise UX</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Feb 2025 – Jun 2025</div>
+      <div class="exp-content">
+        <div class="exp-role">Sr. UI/UX Designer</div>
+        <div class="exp-company">Droisys Inc.</div>
+        <p>Led UX/UI enhancements for Account360.ai, a CRM for the U.S. alcohol beverage industry. Reduced turnaround time by 20% and introduced modular design system components that scaled with the product.</p>
+        <div class="exp-tags">
+          <span class="tag">CRM Design</span>
+          <span class="tag">Design System</span>
+          <span class="tag">B2B SaaS</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Jan 2024 – Feb 2025</div>
+      <div class="exp-content">
+        <div class="exp-role">Senior UX Designer</div>
+        <div class="exp-company">Deligence Technologies Inc.</div>
+        <p>Revamped a leading educational game's UI/UX, increasing user engagement by 20% and reducing drop-off rates by 15%. User satisfaction scores rose 30% through iterative, feedback-driven design.</p>
+        <div class="exp-tags">
+          <span class="tag">Game UX</span>
+          <span class="tag">User Research</span>
+          <span class="tag">Prototyping</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">May 2021 – Jan 2024</div>
+      <div class="exp-content">
+        <div class="exp-role">Visual Interaction Designer</div>
+        <div class="exp-company">RPATech, Gurugram</div>
+        <p>Developed engaging visual content for top-rated online courses on Coursera and Udemy, resulting in a 40% increase in course enrollment.</p>
+        <div class="exp-tags">
+          <span class="tag">Visual Design</span>
+          <span class="tag">E-learning</span>
+          <span class="tag">Motion</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div style="max-width:1000px;margin:0 auto;">
+    <div class="section-label reveal">Expertise</div>
+    <h2 class="section-title reveal">Tools & <em>Skills</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <h4>Design</h4>
+      <div class="skill-pills">
+        <span class="skill-pill">User Experience</span>
+        <span class="skill-pill">Interaction Design</span>
+        <span class="skill-pill">Visual Design</span>
+        <span class="skill-pill">Wireframing</span>
+        <span class="skill-pill">Prototyping</span>
+        <span class="skill-pill">User Flow</span>
+        <span class="skill-pill">Mockups</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h4>Research</h4>
+      <div class="skill-pills">
+        <span class="skill-pill">User Testing</span>
+        <span class="skill-pill">A/B Testing</span>
+        <span class="skill-pill">Heuristic Evaluation</span>
+        <span class="skill-pill">Information Architecture</span>
+        <span class="skill-pill">Accessibility Testing</span>
+        <span class="skill-pill">Quant Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h4>Tools</h4>
+      <div class="skill-pills">
+        <span class="skill-pill">Figma</span>
+        <span class="skill-pill">Adobe XD</span>
+        <span class="skill-pill">Sketch</span>
+        <span class="skill-pill">Miro</span>
+        <span class="skill-pill">Framer</span>
+        <span class="skill-pill">Maze</span>
+        <span class="skill-pill">Jira</span>
+        <span class="skill-pill">Notion</span>
+        <span class="skill-pill">Clarity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label reveal">Case Studies</div>
+    <h2 class="section-title reveal">Selected <em>Work</em></h2>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-card reveal">
+      <span class="portfolio-tag">Enterprise UX</span>
+      <h3>SAP Fiori Design System</h3>
+      <p>Contributing to SAP's enterprise design system — designing scalable UI components for consistency and accessibility across global enterprise applications.</p>
+      <a href="https://subhankarrout.in/portfolio.html" target="_blank" class="portfolio-link">View Work →</a>
+    </div>
+    <div class="portfolio-card reveal">
+      <span class="portfolio-tag">CRM · B2B SaaS</span>
+      <h3>Account360.ai CRM Revamp</h3>
+      <p>Complete UX overhaul of a U.S. alcohol beverage CRM — modular design system, reduced customization turnaround by 20%, improved client satisfaction.</p>
+      <a href="https://subhankarrout.in/portfolio.html" target="_blank" class="portfolio-link">View Case Study →</a>
+    </div>
+    <div class="portfolio-card reveal">
+      <span class="portfolio-tag">Ed-Tech Gaming</span>
+      <h3>Educational Game UI Revamp</h3>
+      <p>Redesigned a leading educational game's UX — boosted engagement 20%, slashed drop-off rates by 15%, lifted satisfaction scores 30%.</p>
+      <a href="https://subhankarrout.in/portfolio.html" target="_blank" class="portfolio-link">Explore →</a>
+    </div>
+    <div class="portfolio-card reveal">
+      <span class="portfolio-tag">E-learning</span>
+      <h3>Online Course Visual Design</h3>
+      <p>Crafted visual content for Coursera and Udemy courses — a 40% surge in enrollment through better visual communication and learning UX.</p>
+      <a href="https://subhankarrout.in/portfolio.html" target="_blank" class="portfolio-link">See Details →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CREATIVE WORK -->
+<section id="creative">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label reveal">Beyond Design</div>
+    <h2 class="section-title reveal">Creative <em>Universe</em></h2>
+  </div>
+  <div class="creative-grid">
+    <div class="creative-card reveal">
+      <div class="creative-thumb film">🎬</div>
+      <div class="creative-body">
+        <div class="creative-label">Film & YouTube</div>
+        <h3>S4 Cinesphere</h3>
+        <p>A YouTube channel dedicated to cinematic storytelling, short films, and visual narratives rooted in Odia culture and contemporary life.</p>
+      </div>
+    </div>
+    <div class="creative-card reveal">
+      <div class="creative-thumb book">📖</div>
+      <div class="creative-body">
+        <div class="creative-label">Published Novel</div>
+        <h3>The Uncharted Romance</h3>
+        <p>A debut English novel exploring love, identity, and the roads less traveled. Available now — a story of quiet courage and unexpected connections.</p>
+      </div>
+    </div>
+    <div class="creative-card reveal">
+      <div class="creative-thumb youtube" style="background:linear-gradient(135deg,#0a2e1a,#106628);">💻</div>
+      <div class="creative-body">
+        <div class="creative-label">Tech Education</div>
+        <h3>OdiCoder</h3>
+        <p>A YouTube channel teaching coding, UX, and design concepts in the Odia language — making tech education accessible to regional audiences.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div style="max-width:800px;margin:0 auto;">
+    <div class="section-label reveal">Credentials</div>
+    <h2 class="section-title reveal">Certifications & <em>Awards</em></h2>
+  </div>
+  <div class="certs-list">
+    <div class="cert-item reveal">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-info">
+        <h4>Microsoft UX Design Professional Certificate</h4>
+        <span>Microsoft · 2025</span>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-info">
+        <h4>Google UX Design Professional Certificate</h4>
+        <span>Google · 2024–2025</span>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-icon">📋</div>
+      <div class="cert-info">
+        <h4>Project Management Professional Certification</h4>
+        <span>Atlassian · 2024</span>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-icon">⭐</div>
+      <div class="cert-info">
+        <h4>UI Design Excellence Award</h4>
+        <span>Deligence Technologies Inc. · 2024</span>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-icon">⭐</div>
+      <div class="cert-info">
+        <h4>Annual Excellence Award by CEO</h4>
+        <span>RPATech · 2022</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal">Let's Connect</div>
+    <h2 class="section-title reveal">Ready to build something <em>great?</em></h2>
+    <p class="contact-desc reveal">Whether you need a product designer, want to collaborate on a film, discuss a book, or just say hello — I'm all ears. Let's make something meaningful together.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:subhankarrout.kiit@gmail.com" class="contact-link">✉️ Email</a>
+      <a href="https://linkedin.com/in/subhankarrout" target="_blank" class="contact-link">💼 LinkedIn</a>
+      <a href="https://behance.net/routsubhankar" target="_blank" class="contact-link">🎨 Behance</a>
+      <a href="https://instagram.com/subhankarrout.in" target="_blank" class="contact-link">📸 Instagram</a>
+      <a href="https://youtu.be/o5S7uLxBjpw" target="_blank" class="contact-link">▶️ Video CV</a>
+    </div>
+    <a href="mailto:subhankarrout.kiit@gmail.com" class="btn-primary reveal" style="margin:0 auto;">Start a Conversation →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Subhankar Rout · Designer · Filmmaker · Author · Built with ♥ and a lot of Figma</p>
+</footer>
+
+<!-- AI CHATBOT -->
+<button id="chat-toggle" aria-label="Open AI Assistant">
+  <span class="chat-icon">✨</span>
+  <span class="close-icon">✕</span>
+</button>
+
+<div id="chatbot" role="dialog" aria-label="AI Portfolio Assistant">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-header-info">
+      <h4>Ask About Subhankar</h4>
+      <span>● AI Portfolio Assistant</span>
+    </div>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg bot">
+      Hey there! 👋 I'm Subhankar's AI assistant. Ask me anything about his work, skills, creative projects, or how to get in touch!
+      <div class="quick-replies">
+        <button class="quick-reply" onclick="sendQuick(this)">His UX experience</button>
+        <button class="quick-reply" onclick="sendQuick(this)">Creative projects</button>
+        <button class="quick-reply" onclick="sendQuick(this)">Contact info</button>
+      </div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Ask me anything..." autocomplete="off">
+    <button id="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// STICKY NAV
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.padding = 
+    window.scrollY > 50 ? '12px 60px' : '20px 60px';
+});
+
+// CHATBOT TOGGLE
+const toggle = document.getElementById('chat-toggle');
+const chatbot = document.getElementById('chatbot');
+toggle.addEventListener('click', () => {
+  toggle.classList.toggle('open');
+  chatbot.classList.toggle('visible');
+});
+
+// CHATBOT LOGIC
+const PORTFOLIO_CONTEXT = `You are an AI assistant embedded in Subhankar Rout's personal portfolio website. Your job is to help visitors learn about Subhankar in a warm, engaging way. Here is everything you know about him:
+
+PROFESSIONAL:
+- Name: Subhankar Rout
+- Current Role: Product Designer II at Capgemini, deployed to SAP
+- Working on: SAP Fiori Design System - building scalable, accessible UI components
+- Previous: Sr. UI/UX Designer at Droisys Inc (Account360.ai CRM, US alcohol beverage industry, reduced turnaround 20%)
+- Previous: Senior UX Designer at Deligence Technologies (educational game, +20% engagement, -15% drop-off, +30% satisfaction)
+- Previous: Visual Interaction Designer at RPATech (+40% course enrollment on Coursera/Udemy)
+- Total experience: 4+ years in UX/UI
+- Skills: Figma, Adobe XD, Sketch, Miro, Framer, Maze, Jira, Notion, Microsoft Clarity, Adobe Creative Suite
+- Research skills: User testing, A/B testing, heuristic evaluation, information architecture, accessibility testing
+
+EDUCATION:
+- MBA from KIIT University, Bhubaneswar (2023-2025)
+- B.Tech Electrical Engineering from GIET University (2017-2021)
+
+CERTIFICATIONS:
+- Microsoft UX Design Professional Certificate (2025)
+- Google UX Design Professional Certificate (2024-2025)
+- Project Management Professional - Atlassian (2024)
+
+AWARDS:
+- UI Design Excellence - Deligence Technologies (2024)
+- Annual Excellence Award by CEO - RPATech (2022)
+- Creativity and Innovation Award by AVP - RPATech (2021)
+- Best Filmmaker Award - GIET University (2018, 2019)
+
+CREATIVE/HOBBIES:
+- Published author of "The Uncharted Romance" (English novel)
+- Published author of "One Year, Many Lessons"
+- Filmmaker and YouTuber
+- Runs "S4 Cinesphere" YouTube channel - cinematic storytelling, Odia culture
+- Runs "OdiCoder" YouTube channel - coding/UX education in Odia language
+- Cultural contributions recognized by Commissioner of Municipality, Rourkela
+
+CONTACT:
+- Email: subhankarrout.kiit@gmail.com
+- LinkedIn: linkedin.com/in/subhankarrout
+- Portfolio: subhankarrout.in/portfolio.html
+- Instagram: instagram.com/subhankarrout.in
+- Behance: behance.net/routsubhankar
+- Video CV: youtu.be/o5S7uLxBjpw
+- Phone: +91 9337663465
+
+Keep responses concise (2-4 sentences max), friendly, and helpful. If asked about something you don't know, say you're not sure and suggest contacting Subhankar directly via email.`;
+
+let chatHistory = [];
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  addMessage(text, 'user');
+  chatHistory.push({role:'user', content: text});
+  showTyping();
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system: PORTFOLIO_CONTEXT,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    removeTyping();
+    const reply = data.content?.[0]?.text || "Sorry, I couldn't get a response. Please try again!";
+    addMessage(reply, 'bot');
+    chatHistory.push({role:'assistant', content: reply});
+  } catch(e) {
+    removeTyping();
+    addMessage("Oops! Something went wrong. You can reach Subhankar directly at subhankarrout.kiit@gmail.com", 'bot');
+  }
+}
+
+function sendQuick(btn) {
+  const text = btn.textContent;
+  btn.closest('.quick-replies').remove();
+  document.getElementById('chat-input').value = text;
+  sendMessage();
+}
+
+function addMessage(text, type) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `msg ${type}`;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg typing';
+  div.id = 'typing-indicator';
+  div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if(t) t.remove();
+}
+
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if(e.key === 'Enter') sendMessage();
+});
+</script>
+</body>
+</html>
